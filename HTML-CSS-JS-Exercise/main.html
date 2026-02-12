@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>To Do List</title>
+    <style>
+        ul {
+            padding: 0;
+            margin: 0;
+        }
+
+        li {
+            list-style-type: none;
+            font-size: 20px;
+            padding: 14px 40px 14px 10px;
+        }
+
+        li:nth-child(even) {
+            background-color: #eee;
+        }
+
+        li:nth-child(odd) {
+            background-color: #f9f9f9;
+        }
+
+        input {
+            padding: 10px;
+            font-size: 16px;
+            border: 1px solid #ddd;
+            width: 70%;
+        }
+
+        button {
+            padding: 10px 20px;
+            font-size: 16px;
+            cursor: pointer;
+            background-color: #4CAF50;
+            color: white;
+            border: none;
+        }
+
+        button:hover {
+            background-color: #45a049;
+        }
+    </style>
+</head>
+<body>
+    
+    <h2>To Do</h2>
+    
+    <input type="text" id="taskInput" placeholder="Enter a task...">
+    <button onclick="addListItem()">Add</button>
+
+    <ul id="taskList">
+        <li>Hit the gym</li>
+        <li>Pay bills</li>
+        <li>Meet George</li>
+        <li>Buy eggs</li>
+        <li>Read a book</li>
+        <li>Organize office</li>
+    </ul>
+
+    <script>
+        function addListItem() {
+            var li = document.createElement("li");
+            var inputValue = document.getElementById("taskInput").value;
+            var t = document.createTextNode(inputValue);
+            li.appendChild(t);
+            
+            if (inputValue === '') {
+                alert("You must write something!");
+            } else {
+                document.getElementById("taskList").appendChild(li);
+            }
+            
+            document.getElementById("taskInput").value = "";
+        }
+    </script>
+</body>
+</html>
